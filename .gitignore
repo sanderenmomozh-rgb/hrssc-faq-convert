@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Data files (HR data — do not commit)
+*.csv
+*.xlsx
+*.xls
+data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Claude Code
+.claude/
+
+# Archived / legacy
+skills_review/
+README_old.md
+
+# Python virtual env
+venv/
+.venv/
+env/

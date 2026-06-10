@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRSSC 知识库 FAQ 工具</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- CDN -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🔧 HRSSC 知识库 FAQ 工具</h1>
+            <p class="subtitle">Skill 1: FAQ维护 &nbsp;|&nbsp; Skill 2: 文档转FAQ</p>
+        </header>
+
+        <!-- Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="skill2">📄 Skill 2: 文档转FAQ</button>
+            <button class="tab-btn" data-tab="skill1">📊 Skill 1: FAQ维护</button>
+        </nav>
+
+        <!-- ==================== Skill 2: 文档转FAQ ==================== -->
+        <section id="skill2-panel" class="panel active">
+            <h2>将政策文档/SOP转换为标准FAQ格式</h2>
+            
+            <!-- 输入区 -->
+            <div class="card">
+                <h3>📥 输入文档</h3>
+                <div class="upload-area" id="s2-upload-area">
+                    <div class="upload-text">
+                        <div class="upload-icon">📁</div>
+                        <p>拖拽文件到这里，或 <span class="link">点击选择</span></p>
+                        <p class="hint">支持 .docx / .xlsx / .txt / .md （.pdf 请先转为文本）</p>
+                    </div>
+                    <input type="file" id="s2-file-input" accept=".docx,.xlsx,.txt,.md" hidden>
+                </div>
+                <div id="s2-file-info" class="file-info hidden"></div>
+                
+                <div class="or-divider">— 或 —</div>
+                
+                <label class="label">直接粘贴文档内容：</label>
+                <textarea id="s2-text-input" class="textarea" rows="8" placeholder="请将政策文档/SOP的文本内容粘贴到这里..."></textarea>
+            </div>
+
+            <!-- 参数区 -->
+            <div class="card">
+                <h3>⚙️ 参数设置</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="label">文档类型</label>
+                        <select id="s2-doc-type" class="select">
+                            <option value="政策文件">政策文件</option>
+                            <option value="SOP">SOP</option>
+                            <option value="系统手册">系统手册</option>
+                            <option value="迭代说明">迭代说明</option>
+                            <option value="综合通知">综合通知</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="label">适用对象</label>
+                        <select id="s2-audience" class="select">
+                            <option value="通用">通用</option>
+                            <option value="仅HR">仅HR</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="label">适用平台（可多选）</label>
+                    <div class="checkbox-group" id="s2-platforms">
+                        <label class="checkbox"><input type="checkbox" value="远东租赁"> 远东租赁</label>
+                        <label class="checkbox"><input type="checkbox" value="佰昆健康"> 佰昆健康</label>
+                        <label class="checkbox"><input type="checkbox" value="宏信资产"> 宏信资产</label>
+                        <label class="checkbox"><input type="checkbox" value="普惠金融"> 普惠金融</label>
+                        <label class="checkbox"><input type="checkbox" value="柏悦物业"> 柏悦物业</label>
+                        <label class="checkbox"><input type="checkbox" value="企服大陆"> 企服大陆</label>
+                        <label class="checkbox"><input type="checkbox" value="企服香港"> 企服香港</label>
+                        <label class="checkbox"><input type="checkbox" value="海外业务部大陆"> 海外业务部大陆</label>
+                        <label class="checkbox"><input type="checkbox" value="海外业务部香港"> 海外业务部香港</label>
+                        <label class="checkbox"><input type="checkbox" value="管理总部大陆"> 管理总部大陆</label>
+                        <label class="checkbox"><input type="checkbox" value="管理总部香港"> 管理总部香港</label>
+                        <label class="checkbox"><input type="checkbox" value="远翼投资"> 远翼投资</label>
+                        <label class="checkbox"><input type="checkbox" value="远至资本"> 远至资本</label>
+                        <label class="checkbox"><input type="checkbox" value="远行基金"> 远行基金</label>
+                    </div>
+                    <div class="checkbox-actions">
+                        <button type="button" class="btn-sm" id="s2-select-all">全选</button>
+                        <button type="button" class="btn-sm" id="s2-clear-all">清空</button>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="label">知识库负责人</label>
+                        <select id="s2-owner" class="select">
+                            <option value="">自动推断</option>
+                            <option value="薪税支持">薪税支持</option>
+                            <option value="基础人事">基础人事</option>
+                            <option value="集中运营">集中运营</option>
+                            <option value="招聘推进">招聘推进</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="label">生效日期</label>
+                        <input type="date" id="s2-effective-date" class="input">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="label">状态</label>
+                        <select id="s2-status" class="select">
+                            <option value="生效">生效</option>
+                            <option value="失效">失效</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="label">失效日期</label>
+                        <input type="text" id="s2-expire-date" class="input" value="99991231" placeholder="如：99991231">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="label">知识库更新类型</label>
+                        <select id="s2-update-type" class="select">
+                            <option value="" disabled selected>-- 请选择 --</option>
+                            <option value="修改">修改</option>
+                            <option value="新增">新增</option>
+                            <option value="下架">下架</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <!-- 占位，保持两列布局 -->
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="label">RAG是否需要更新</label>
+                        <select id="s2-rag-update" class="select">
+                            <option value="否">否</option>
+                            <option value="是">是</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="label">云文档知识库是否需要更新</label>
+                        <select id="s2-doc-update" class="select">
+                            <option value="否">否</option>
+                            <option value="是">是</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 执行区 -->
+            <div class="card">
+                <h3>💡 生成 Kimi 执行指令</h3>
+                <div class="prompt-preview" id="s2-prompt-preview">
+                    <p class="placeholder">填写上方参数后，点击生成按钮...</p>
+                </div>
+                <div class="btn-group">
+                    <button id="s2-gen-prompt" class="btn btn-primary">生成执行指令</button>
+                    <button id="s2-copy-prompt" class="btn btn-secondary" disabled>📋 复制提示词</button>
+                </div>
+                <div class="hint-box">
+                    <p>📌 操作步骤：复制提示词 → 打开 Kimi → 粘贴执行 → 将返回的 Markdown 结果粘贴到下方</p>
+                </div>
+            </div>
+
+            <!-- 结果区（可选校验） -->
+            <div class="card">
+                <h3>📋 结果校验与导出（可选）</h3>
+                <div class="hint-box" style="margin-bottom:12px;background:#e3f2fd;border-left-color:#2196f3;">
+                    <p>💡 <strong>提示</strong>：如 LLM 返回的 CSV 可直接使用，<strong>无需粘贴到下方</strong>，直接保存文件即可。此区域仅用于预览、微调格式、或导出飞书格式。</p>
+                </div>
+                <label class="label">将 LLM 返回的 CSV 粘贴到下方（可选）：</label>
+                <textarea id="s2-result-input" class="textarea" rows="6" placeholder="如需校验或编辑，请将 LLM 返回的 CSV 粘贴到这里..."></textarea>
+                <div class="btn-group">
+                    <button id="s2-parse-result" class="btn btn-primary">📊 解析为表格</button>
+                </div>
+                
+                <!-- 表格预览 -->
+                <div id="s2-table-wrapper" class="table-wrapper hidden">
+                    <div class="table-toolbar">
+                        <span id="s2-row-count">0 条记录</span>
+                        <div class="toolbar-btns">
+                            <button id="s2-add-row" class="btn-sm">+ 新增行</button>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table id="s2-result-table" class="data-table">
+                            <thead></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="btn-group export-btns">
+                        <button id="s2-copy-feishu" class="btn btn-feishu">📋 复制飞书格式</button>
+                        <button id="s2-download-csv" class="btn btn-secondary">⬇️ 下载 CSV</button>
+                        <button id="s2-download-md" class="btn btn-secondary">⬇️ 下载 Markdown</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== Skill 1: FAQ维护 ==================== -->
+        <section id="skill1-panel" class="panel">
+            <h2>对现有 FAQ 知识库进行结构化维护</h2>
+            
+            <div class="card">
+                <h3>📥 上传 FAQ 文件</h3>
+                <div class="upload-area" id="s1-upload-area">
+                    <div class="upload-text">
+                        <div class="upload-icon">📁</div>
+                        <p>拖拽文件到这里，或 <span class="link">点击选择</span></p>
+                        <p class="hint">支持 .xlsx / .csv</p>
+                    </div>
+                    <input type="file" id="s1-file-input" accept=".xlsx,.csv" hidden>
+                </div>
+                <div id="s1-file-info" class="file-info hidden"></div>
+                <div id="s1-column-check" class="column-check hidden"></div>
+            </div>
+
+            <div class="card">
+                <h3>⚙️ 执行模式</h3>
+                <div class="form-group">
+                    <label class="radio-group">
+                        <input type="radio" name="s1-mode" value="完整维护" checked>
+                        <span><strong>完整维护</strong>：分类补齐 + 负责人映射 + 适用对象推断 + 时效性检查</span>
+                    </label>
+                    <label class="radio-group">
+                        <input type="radio" name="s1-mode" value="仅补齐分类">
+                        <span><strong>仅补齐分类</strong>：只做一级~四级分类映射</span>
+                    </label>
+                    <label class="radio-group">
+                        <input type="radio" name="s1-mode" value="仅生成提醒">
+                        <span><strong>仅生成提醒</strong>：只做时效性扫描，输出飞书提醒 Markdown</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>💡 生成 Kimi 执行指令</h3>
+                <div class="prompt-preview" id="s1-prompt-preview">
+                    <p class="placeholder">上传文件后，点击生成按钮...</p>
+                </div>
+                <div class="btn-group">
+                    <button id="s1-gen-prompt" class="btn btn-primary" disabled>生成执行指令</button>
+                    <button id="s1-copy-prompt" class="btn btn-secondary" disabled>📋 复制提示词</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📋 结果处理</h3>
+                <label class="label">将 Kimi 返回的 CSV / Markdown 粘贴到下方：</label>
+                <textarea id="s1-result-input" class="textarea" rows="6" placeholder="请将 Kimi 返回的结果粘贴到这里..."></textarea>
+                <div class="btn-group">
+                    <button id="s1-parse-result" class="btn btn-primary">📊 解析为表格</button>
+                </div>
+                
+                <div id="s1-table-wrapper" class="table-wrapper hidden">
+                    <div class="table-toolbar">
+                        <span id="s1-row-count">0 条记录</span>
+                    </div>
+                    <div class="table-scroll">
+                        <table id="s1-result-table" class="data-table">
+                            <thead></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="btn-group export-btns">
+                        <button id="s1-download-csv" class="btn btn-secondary">⬇️ 下载 CSV</button>
+                        <button id="s1-download-md" class="btn btn-secondary">⬇️ 下载飞书提醒 Markdown</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>HRSSC FAQ 工具 v1.0 | 纯前端运行，数据不上传服务器</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

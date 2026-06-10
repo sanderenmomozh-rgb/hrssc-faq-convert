@@ -1,0 +1,435 @@
+/* ===== Reset & Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #f5f6fa;
+    color: #333;
+    line-height: 1.6;
+}
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ===== Header ===== */
+.header {
+    text-align: center;
+    padding: 30px 0 20px;
+}
+.header h1 {
+    font-size: 28px;
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+.subtitle {
+    color: #7f8c8d;
+    font-size: 14px;
+}
+
+/* ===== Tabs ===== */
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid #e0e0e0;
+}
+.tab-btn {
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    background: none;
+    font-size: 15px;
+    font-weight: 500;
+    color: #7f8c8d;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+}
+.tab-btn:hover {
+    color: #3498db;
+    background: #f0f4f8;
+}
+.tab-btn.active {
+    color: #2980b9;
+    border-bottom-color: #2980b9;
+    background: #fff;
+}
+
+/* ===== Panels ===== */
+.panel {
+    display: none;
+}
+.panel.active {
+    display: block;
+}
+.panel h2 {
+    font-size: 20px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* ===== Cards ===== */
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.card h3 {
+    font-size: 16px;
+    color: #34495e;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ===== Form Elements ===== */
+.label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
+}
+.textarea, .select, .input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border 0.2s;
+    font-family: inherit;
+}
+.textarea:focus, .select:focus, .input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+.textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+.select {
+    cursor: pointer;
+    background: #fff;
+}
+.input {
+    height: 40px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.form-group {
+    margin-bottom: 16px;
+}
+
+/* ===== Upload Area ===== */
+.upload-area {
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fafbfc;
+}
+.upload-area:hover, .upload-area.dragover {
+    border-color: #3498db;
+    background: #f0f7ff;
+}
+.upload-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+.upload-text p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+.upload-text .link {
+    color: #2980b9;
+    text-decoration: underline;
+}
+.upload-text .hint {
+    font-size: 12px;
+    color: #999;
+}
+
+.file-info {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #e8f5e9;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #2e7d32;
+}
+.file-info .remove-file {
+    float: right;
+    color: #c62828;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.or-divider {
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+    margin: 16px 0;
+}
+
+/* ===== Checkboxes ===== */
+.checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+}
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #555;
+    cursor: pointer;
+    padding: 4px;
+}
+.checkbox input {
+    cursor: pointer;
+}
+.checkbox-actions {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+}
+
+/* ===== Radio ===== */
+.radio-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.radio-group:hover {
+    background: #f8f9fa;
+}
+.radio-group input {
+    margin-top: 3px;
+}
+.radio-group span {
+    font-size: 14px;
+    color: #555;
+}
+
+/* ===== Buttons ===== */
+.btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.btn-primary {
+    background: #2980b9;
+    color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+    background: #1a5276;
+}
+.btn-secondary {
+    background: #ecf0f1;
+    color: #555;
+    border: 1px solid #bdc3c7;
+}
+.btn-secondary:hover:not(:disabled) {
+    background: #d5dbdb;
+}
+.btn-feishu {
+    background: #3370ff;
+    color: #fff;
+}
+.btn-feishu:hover:not(:disabled) {
+    background: #245bdb;
+}
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+}
+.btn-sm:hover {
+    background: #f0f0f0;
+}
+
+.export-btns {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* ===== Prompt Preview ===== */
+.prompt-preview {
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 16px;
+    min-height: 80px;
+    font-family: "SF Mono", Monaco, "Cascadia Code", monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #333;
+    max-height: 300px;
+    overflow-y: auto;
+}
+.prompt-preview .placeholder {
+    color: #999;
+    font-family: inherit;
+}
+
+.hint-box {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #fff8e1;
+    border-left: 3px solid #ffc107;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #666;
+}
+
+/* ===== Table ===== */
+.table-wrapper {
+    margin-top: 20px;
+}
+.table-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #666;
+}
+.table-scroll {
+    overflow-x: auto;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+}
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.data-table thead {
+    background: #f0f4f8;
+    position: sticky;
+    top: 0;
+}
+.data-table th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #555;
+    border-bottom: 1px solid #ddd;
+    white-space: nowrap;
+}
+.data-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+}
+.data-table tbody tr:hover {
+    background: #f8f9fa;
+}
+.data-table td[contenteditable="true"] {
+    background: #fff;
+    outline: none;
+    min-width: 80px;
+}
+.data-table td[contenteditable="true"]:focus {
+    background: #fffde7;
+    box-shadow: inset 0 0 0 2px #3498db;
+}
+.data-table .col-actions {
+    white-space: nowrap;
+    text-align: center;
+}
+.data-table .btn-del {
+    color: #e74c3c;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 2px 6px;
+    border: none;
+    background: none;
+}
+.data-table .btn-del:hover {
+    background: #ffebee;
+    border-radius: 4px;
+}
+
+/* ===== Column Check ===== */
+.column-check {
+    margin-top: 12px;
+    padding: 12px;
+    background: #f0f7ff;
+    border-radius: 6px;
+    font-size: 13px;
+}
+.column-check .ok { color: #27ae60; }
+.column-check .missing { color: #e74c3c; font-weight: 600; }
+
+/* ===== Utility ===== */
+.hidden { display: none !important; }
+
+/* ===== Footer ===== */
+.footer {
+    text-align: center;
+    padding: 30px 0;
+    color: #999;
+    font-size: 12px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    .checkbox-group {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .btn-group {
+        flex-direction: column;
+    }
+    .btn {
+        width: 100%;
+    }
+}
